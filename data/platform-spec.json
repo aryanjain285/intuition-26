@@ -1,0 +1,366 @@
+{
+  "apiSpec": {
+    "version": "1.0.0",
+    "baseUrl": "/api",
+    "apis": [
+      {
+        "id": "get_orders",
+        "name": "Get Orders",
+        "description": "Fetch all orders with status, customer, and total information",
+        "method": "GET",
+        "path": "/orders",
+        "parameters": {},
+        "responses": {
+          "200": {
+            "description": "Array of orders",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "customer": { "type": "string" },
+                  "status": { "type": "string", "enum": ["pending", "processing", "shipped", "completed", "cancelled"] },
+                  "total": { "type": "number" },
+                  "date": { "type": "string" },
+                  "items": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "get_products",
+        "name": "Get Products",
+        "description": "Fetch all products with stock levels and pricing",
+        "method": "GET",
+        "path": "/products",
+        "parameters": {},
+        "responses": {
+          "200": {
+            "description": "Array of products",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "category": { "type": "string" },
+                  "price": { "type": "number" },
+                  "stock": { "type": "number" },
+                  "status": { "type": "string", "enum": ["active", "inactive"] }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "get_customers",
+        "name": "Get Customers",
+        "description": "Fetch all customer records with order history",
+        "method": "GET",
+        "path": "/customers",
+        "parameters": {},
+        "responses": {
+          "200": {
+            "description": "Array of customers",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "orders": { "type": "number" },
+                  "totalSpent": { "type": "number" },
+                  "status": { "type": "string", "enum": ["active", "inactive"] },
+                  "joined": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "get_invoices",
+        "name": "Get Invoices",
+        "description": "Fetch all invoices with payment status",
+        "method": "GET",
+        "path": "/invoices",
+        "parameters": {},
+        "responses": {
+          "200": {
+            "description": "Array of invoices",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "orderId": { "type": "string" },
+                  "customer": { "type": "string" },
+                  "amount": { "type": "number" },
+                  "status": { "type": "string", "enum": ["pending", "paid", "overdue", "void"] },
+                  "dueDate": { "type": "string" },
+                  "paidDate": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "get_metrics",
+        "name": "Get Metrics",
+        "description": "Fetch daily metrics data for analytics",
+        "method": "GET",
+        "path": "/metrics",
+        "parameters": {},
+        "responses": {
+          "200": {
+            "description": "Array of daily metrics",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "date": { "type": "string" },
+                  "revenue": { "type": "number" },
+                  "orders": { "type": "number" },
+                  "visitors": { "type": "number" },
+                  "signups": { "type": "number" },
+                  "activeUsers": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "get_tickets",
+        "name": "Get Tickets",
+        "description": "Fetch all support tickets",
+        "method": "GET",
+        "path": "/tickets",
+        "parameters": {},
+        "responses": {
+          "200": {
+            "description": "Array of support tickets",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "subject": { "type": "string" },
+                  "customer": { "type": "string" },
+                  "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+                  "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+                  "createdAt": { "type": "string" },
+                  "assignee": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "get_campaigns",
+        "name": "Get Campaigns",
+        "description": "Fetch all marketing campaigns",
+        "method": "GET",
+        "path": "/campaigns",
+        "parameters": {},
+        "responses": {
+          "200": {
+            "description": "Array of campaigns",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "status": { "type": "string", "enum": ["active", "scheduled", "completed", "paused"] },
+                  "budget": { "type": "number" },
+                  "spent": { "type": "number" },
+                  "roi": { "type": "number" },
+                  "startDate": { "type": "string" },
+                  "endDate": { "type": "string" },
+                  "conversions": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "serverActions": []
+  },
+  "componentCatalog": {
+    "version": "1.0.0",
+    "components": {
+      "StatCard": {
+        "name": "StatCard",
+        "description": "Displays a key metric with optional trend indicator",
+        "category": "data-display",
+        "props": {
+          "title": { "type": "string", "required": true, "description": "The metric label" },
+          "value": { "type": "string | number", "required": true, "description": "The metric value" },
+          "description": { "type": "string", "description": "Additional context" },
+          "trend": { "type": "object", "description": "{ value: number, label?: string }" },
+          "color": { "type": "string", "description": "blue | green | yellow | purple | red | indigo | orange | default" },
+          "icon": { "type": "string", "description": "Icon hint: users, revenue, orders, products, etc." }
+        },
+        "hasChildren": false
+      },
+      "ActiveTable": {
+        "name": "ActiveTable",
+        "description": "Data table with search, sort, and pagination",
+        "category": "data-display",
+        "props": {
+          "data": { "type": "array", "required": true, "description": "Array of row objects" },
+          "columns": { "type": "array", "required": true, "description": "Array of { key, label, type? }" },
+          "pageSize": { "type": "number", "description": "Rows per page", "default": 5 }
+        },
+        "hasChildren": false
+      },
+      "DashboardGrid": {
+        "name": "DashboardGrid",
+        "description": "Responsive grid layout for dashboard items",
+        "category": "layout",
+        "props": {
+          "columns": { "type": "number", "description": "1 | 2 | 3 | 4", "default": 4 },
+          "gap": { "type": "string", "description": "sm | md | lg", "default": "md" }
+        },
+        "hasChildren": true
+      },
+      "DashboardHeader": {
+        "name": "DashboardHeader",
+        "description": "Page header with title and optional description",
+        "category": "layout",
+        "props": {
+          "title": { "type": "string", "required": true },
+          "description": { "type": "string" }
+        },
+        "hasChildren": false
+      },
+      "PieChart": {
+        "name": "PieChart",
+        "description": "Pie/donut chart for distribution data",
+        "category": "charts",
+        "props": {
+          "data": { "type": "array", "required": true, "description": "Array of { name, value, color? }" },
+          "title": { "type": "string" },
+          "showLegend": { "type": "boolean", "default": true },
+          "innerRadius": { "type": "number", "description": "0 for pie, >0 for donut" }
+        },
+        "hasChildren": false
+      },
+      "BarChart": {
+        "name": "BarChart",
+        "description": "Bar chart for comparing values",
+        "category": "charts",
+        "props": {
+          "data": { "type": "array", "required": true },
+          "xKey": { "type": "string", "required": true },
+          "yKeys": { "type": "array", "required": true },
+          "title": { "type": "string" }
+        },
+        "hasChildren": false
+      },
+      "LineChart": {
+        "name": "LineChart",
+        "description": "Line chart for trends over time",
+        "category": "charts",
+        "props": {
+          "data": { "type": "array", "required": true },
+          "xKey": { "type": "string", "required": true },
+          "yKeys": { "type": "array", "required": true },
+          "title": { "type": "string" }
+        },
+        "hasChildren": false
+      },
+      "Card": {
+        "name": "Card",
+        "description": "Container card with optional header/footer",
+        "category": "layout",
+        "props": {
+          "className": { "type": "string" }
+        },
+        "hasChildren": true
+      },
+      "CardHeader": {
+        "name": "CardHeader",
+        "description": "Card header section",
+        "category": "layout",
+        "props": { "className": { "type": "string" } },
+        "hasChildren": true
+      },
+      "CardTitle": {
+        "name": "CardTitle",
+        "description": "Card title text",
+        "category": "layout",
+        "props": { "className": { "type": "string" } },
+        "hasChildren": true
+      },
+      "CardContent": {
+        "name": "CardContent",
+        "description": "Card content section",
+        "category": "layout",
+        "props": { "className": { "type": "string" } },
+        "hasChildren": true
+      },
+      "Button": {
+        "name": "Button",
+        "description": "Clickable button",
+        "category": "interactive",
+        "props": {
+          "variant": { "type": "string", "description": "default | destructive | outline | secondary | ghost | link" },
+          "size": { "type": "string", "description": "default | sm | lg | icon" }
+        },
+        "hasChildren": true
+      },
+      "Badge": {
+        "name": "Badge",
+        "description": "Status badge/tag",
+        "category": "data-display",
+        "props": {
+          "variant": { "type": "string", "description": "default | success | warning | error | info" }
+        },
+        "hasChildren": true
+      },
+      "Heading": {
+        "name": "Heading",
+        "description": "Typography heading element",
+        "category": "html",
+        "props": {
+          "level": { "type": "number", "description": "1-6", "default": 2 },
+          "className": { "type": "string" }
+        },
+        "hasChildren": true
+      },
+      "Text": {
+        "name": "Text",
+        "description": "Typography paragraph element",
+        "category": "html",
+        "props": {
+          "variant": { "type": "string", "description": "body | muted | lead | small | large" },
+          "className": { "type": "string" }
+        },
+        "hasChildren": true
+      },
+      "Fragment": {
+        "name": "Fragment",
+        "description": "Wrapper for grouping elements without adding DOM nodes",
+        "category": "html",
+        "props": {},
+        "hasChildren": true
+      }
+    }
+  }
+}
